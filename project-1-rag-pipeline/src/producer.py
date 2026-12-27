@@ -3,11 +3,10 @@ Kafka producer for document ingestion.
 Handles file parsing and message publishing.
 """
 
-import os
 import json
 import argparse
 from pathlib import Path
-from typing import List, Optional
+from typing import Optional
 from datetime import datetime
 
 from kafka import KafkaProducer
@@ -35,7 +34,7 @@ class DocumentProducer:
             key_serializer=lambda v: v.encode('utf-8') if v else None,
             acks='all',
             retries=3,
-            max_in_flight_requests=5
+            max_in_flight_requests_per_connection=5
         )
         logger.info(
             "Document producer initialized",

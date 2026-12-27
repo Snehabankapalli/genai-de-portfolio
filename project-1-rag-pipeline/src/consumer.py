@@ -4,17 +4,17 @@ and stores in ChromaDB.
 """
 
 import json
-import signal
-from typing import Optional
-from dataclasses import asdict
 
-from kafka import KafkaConsumer, TopicPartition
+from kafka import KafkaConsumer
 import chromadb
-from chromadb.config import Settings
 import structlog
 
-from chunker import RecursiveTextChunker
-from embedder import OpenAIEmbedder
+if __package__:
+    from .chunker import RecursiveTextChunker
+    from .embedder import OpenAIEmbedder
+else:
+    from chunker import RecursiveTextChunker
+    from embedder import OpenAIEmbedder
 
 logger = structlog.get_logger()
 
@@ -118,10 +118,10 @@ class DocumentProcessor:
         batch_size = 100
         for i in range(0, len(embeddings), batch_size):
             self.collection.upsert(
-                ids=ids[i:i+batch_size],
-                documents=texts[i:i+batch_size],
-                embeddings=vectors[i:i+batch_size],
-                metadatas=metadatas[i:i+batch_size]
+                ids=ids[i:i + batch_size],
+                documents=texts[i:i + batch_size],
+                embeddings=vectors[i:i + batch_size],
+                metadatas=metadatas[i:i + batch_size]
             )
 
         logger.info("Stored in ChromaDB", source=source, count=len(embeddings))

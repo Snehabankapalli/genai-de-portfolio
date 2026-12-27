@@ -1,7 +1,6 @@
 """Shared fixtures for RAG pipeline tests."""
 
 import pytest
-from unittest.mock import MagicMock
 
 from src.chunker import DocumentChunk, RecursiveTextChunker
 

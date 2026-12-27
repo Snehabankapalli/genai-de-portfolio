@@ -1,6 +1,5 @@
 """Tests for RecursiveTextChunker and CodeAwareChunker."""
 
-import pytest
 from src.chunker import RecursiveTextChunker, CodeAwareChunker, DocumentChunk
 
 

@@ -39,3 +39,14 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sneha2095/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Snehabankapalli)
+
+## Full offline test suite
+
+From `project-1-rag-pipeline` in a clean Python 3.11 or 3.12 environment:
+
+~~~sh
+python -m pip install -r requirements-test.txt
+python -m pytest tests --cov=src --cov-fail-under=80
+~~~
+
+The tests follow a text file through publication and indexing, check citations against simulated retrieval results and verify how failures affect metrics. Kafka, Chroma and model calls are mocked. These checks measure code paths, not answer quality or live delivery.

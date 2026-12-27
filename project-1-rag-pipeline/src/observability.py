@@ -12,12 +12,10 @@ Usage:
     metrics.record_error("embedding_timeout")
 """
 
-import logging
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from threading import Lock
-from typing import Optional
 
 import structlog
 
@@ -28,10 +26,10 @@ OPENAI_EMBEDDING_COST_PER_1M_TOKENS = 0.02    # text-embedding-3-small
 OPENAI_COMPLETION_COST_PER_1K_TOKENS = 0.005   # gpt-4o-mini input
 ALERT_THRESHOLDS = {
     "embedding_latency_p99_ms": 2000,
-    "query_latency_p99_ms":     500,
-    "error_rate_pct":           5.0,
-    "queue_depth_lag":          10_000,
-    "hourly_cost_usd":          10.0,
+    "query_latency_p99_ms": 500,
+    "error_rate_pct": 5.0,
+    "queue_depth_lag": 10_000,
+    "hourly_cost_usd": 10.0,
 }
 
 

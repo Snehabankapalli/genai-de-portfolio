@@ -4,7 +4,7 @@ Implements intelligent text splitting with semantic preservation.
 """
 
 import re
-from typing import List, Iterator
+from typing import List
 from dataclasses import dataclass
 import structlog
 
