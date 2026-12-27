@@ -128,10 +128,3 @@ project-1-rag-pipeline/
 - [ ] Incremental updates & CDC
 - [ ] Hybrid cloud (on-prem + AWS)
 
-## Author
-
-**Sneha Bankapalli** - Senior Data Engineer
-[LinkedIn](https://linkedin.com/in/sneha2095) | [GitHub](https://github.com/Snehabankapalli)
-
----
-*Built for production. Designed for scale.*
