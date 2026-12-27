@@ -30,7 +30,7 @@ class RecursiveTextChunker:
     Recursively splits text into chunks while preserving semantic boundaries.
 
     Uses hierarchical separators:
-    1. Paragraph breaks (\\n\\n)
+    1. Paragraph breaks (\n\n)
     2. Sentence boundaries (.!?)
     3. Word boundaries (space)
 
@@ -45,7 +45,7 @@ class RecursiveTextChunker:
     ):
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
-        self.separators = separators or ["\\n\\n", "\\n", ". ", "! ", "? ", " "]
+        self.separators = separators or ["\n\n", "\n", ". ", "! ", "? ", " "]
 
     def chunk_text(self, text: str, source: str = "unknown") -> List[DocumentChunk]:
         """
@@ -120,9 +120,9 @@ class RecursiveTextChunker:
     def _clean_text(self, text: str) -> str:
         """Clean and normalize text."""
         # Remove excessive whitespace
-        text = re.sub(r'\\s+', ' ', text)
+        text = re.sub(r'[^\S\n]+', ' ', text)
         # Remove non-printable characters
-        text = re.sub(r'[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]', '', text)
+        text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', text)
         return text.strip()
 
     def _split_by_separator(self, text: str, separator: str) -> List[str]:
@@ -216,7 +216,7 @@ class CodeAwareChunker(RecursiveTextChunker):
     Extends RecursiveTextChunker with code detection.
     """
 
-    CODE_BLOCK_PATTERN = re.compile(r'```[\\s\\S]*?```')
+    CODE_BLOCK_PATTERN = re.compile(r'```[\s\S]*?```')
 
     def chunk_text(self, text: str, source: str = "unknown") -> List[DocumentChunk]:
         """Chunk text while preserving code blocks intact."""
@@ -242,6 +242,7 @@ class CodeAwareChunker(RecursiveTextChunker):
                 code_idx += 1
 
             chunk.content = content
+            chunk.metadata.update(char_count=len(content), word_count=len(content.split()), has_code="`" in content)
             result.append(chunk)
 
         return result
