@@ -1,6 +1,5 @@
 """Tests for RecursiveTextChunker and CodeAwareChunker."""
 
-import pytest
 from src.chunker import RecursiveTextChunker, CodeAwareChunker, DocumentChunk
 
 
@@ -126,3 +125,18 @@ class TestRecursiveTextChunkerCustomSeparators:
         text = "First sentence. Second sentence. Third sentence."
         chunks = chunker.chunk_text(text)
         assert len(chunks) >= 1
+
+
+def test_control_characters_and_paragraph_boundaries():
+    chunks = RecursiveTextChunker(chunk_size=12, chunk_overlap=2).chunk_text(
+        "alpha\x00  test\n\nbeta  test"
+    )
+    assert [chunk.content for chunk in chunks] == ["alpha test", "beta test"]
+
+
+def test_multiline_code_retains_indentation():
+    code = "```python\nif ready:\n    run()\n```"
+    chunks = CodeAwareChunker().chunk_text("Example " + code)
+    assert code in chunks[0].content
+    assert chunks[0].metadata["has_code"]
+    assert chunks[0].metadata["char_count"] == len(chunks[0].content)

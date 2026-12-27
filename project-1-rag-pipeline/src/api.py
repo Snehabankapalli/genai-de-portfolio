@@ -5,7 +5,6 @@ Provides semantic search and question-answering endpoints.
 
 import os
 from typing import List, Optional
-from dataclasses import dataclass
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -145,7 +144,7 @@ async def rag_query(request: QueryRequest):
             chunk = results["documents"][0][i]
             metadata = results["metadatas"][0][i]
 
-            context_chunks.append(f"Chunk {i+1}:\n{chunk}")
+            context_chunks.append(f"Chunk {i + 1}:\n{chunk}")
             sources.append(DocumentResult(
                 content=chunk,
                 source=metadata.get("source", "unknown"),

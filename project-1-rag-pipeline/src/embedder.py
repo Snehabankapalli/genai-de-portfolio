@@ -8,7 +8,6 @@ from typing import List, Optional
 from dataclasses import dataclass
 import time
 import asyncio
-from functools import wraps
 
 import openai
 import structlog

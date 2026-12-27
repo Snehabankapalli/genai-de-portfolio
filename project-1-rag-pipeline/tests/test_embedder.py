@@ -1,6 +1,5 @@
 """Tests for OpenAIEmbedder and EmbeddingCache — mocks OpenAI client."""
 
-import pytest
 from unittest.mock import MagicMock, patch
 
 from src.embedder import OpenAIEmbedder, EmbeddingCache, EmbeddingResult
@@ -60,7 +59,6 @@ class TestOpenAIEmbedderEmbedChunks:
 
     def test_returns_embedding_results(self):
         chunks = [_make_chunk(f"text {i}", i) for i in range(3)]
-        mock_response = _mock_embedding_response([c.content for c in chunks])
 
         with patch.object(self.embedder, "_embed_batch", return_value=[[0.1] * 1536] * 3):
             results = self.embedder.embed_chunks(chunks, source="test.pdf")
